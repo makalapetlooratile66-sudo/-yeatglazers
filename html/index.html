@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>YEAT — Album tracklists (ILUV)</title>
+  <style>
+    :root{
+      --bg: #0b0b0b;
+      --card: #0f0f0f;
+      --accent-yellow: #ffd400;
+      --accent-darkgreen: #006400; /* dark green for tracklist & header text */
+      --muted: #bdbdbd;
+      --glass: rgba(255,255,255,0.03);
+      --shadow: 0 8px 30px rgba(0,0,0,0.7);
+      --radius: 16px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: linear-gradient(180deg, var(--bg) 0%, #050505 100%);
+      color: white;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+
+    header{
+      background: linear-gradient(90deg, rgba(0,0,0,0.55), rgba(0,0,0,0.2));
+      padding: 28px 24px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      border-bottom: 1px solid rgba(255,255,255,0.03);
+      position:sticky;
+      top:0;
+      z-index:30;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:16px;
+    }
+    .logo{
+      width:54px;height:54px;border-radius:10px;background:linear-gradient(135deg,var(--accent-yellow),#ffb000);
+      display:flex;align-items:center;justify-content:center;font-weight:700;color:#111;
+      box-shadow: var(--shadow);
+    }
+    h1{
+      margin:0;
+      font-size:28px;
+      letter-spacing:2px;
+      color: var(--accent-darkgreen); /* ILUV in dark green */
+      font-weight:800;
+    }
+    .sub{
+      color:var(--muted);
+      font-size:12px;
+    }
+
+    main{
+      padding:28px;
+      max-width:1200px;
+      margin: 0 auto 80px auto;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(auto-fill,minmax(260px,1fr));
+      gap:20px;
+    }
+
+    .card{
+      background: linear-gradient(180deg, var(--card), rgba(255,255,255,0.01));
+      border-radius:var(--radius);
+      overflow:hidden;
+      box-shadow: var(--shadow);
+      transition: transform .22s ease, box-shadow .22s ease;
+      border:1px solid rgba(255,255,255,0.03);
+    }
+    .card:hover{ transform: translateY(-6px); box-shadow: 0 18px 40px rgba(0,0,0,0.8); }
+
+    .thumb{
+      width:100%;
+      aspect-ratio:1/1;
+      object-fit:cover;
+      display:block;
+      background: linear-gradient(180deg,#111,#222);
+    }
+    .meta{
+      padding:14px;
+    }
+    .meta h3{
+      margin:0 0 6px 0;
+      font-size:16px;
+    }
+    .meta .year{ color:var(--muted); font-size:13px; margin-bottom:8px; display:block; }
+    .actions{
+      display:flex;
+      gap:8px;
+      align-items:center;
+      margin-bottom:10px;
+    }
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:8px 10px;
+      border-radius:10px;
+      text-decoration:none;
+      color:#050505;
+      background:var(--accent-yellow);
+      font-weight:700;
+      font-size:13px;
+    }
+    .btn.secondary{
+      background:transparent;
+      color:var(--muted);
+      border:1px solid rgba(255,255,255,0.04);
+      font-weight:600;
+    }
+
+    /* tracklist overlay like Spotify highlight */
+    .tracklist{
+      max-height:0;
+      overflow:hidden;
+      transition: max-height .32s cubic-bezier(.2,.9,.2,1), padding .22s;
+      padding:0 14px;
+      border-top:1px solid rgba(255,255,255,0.02);
+      background: linear-gradient(180deg, rgba(0,0,0,0.01), rgba(0,0,0,0.02));
+    }
+    /* expand on card hover */
+    .card:hover .tracklist{
+      max-height:420px;
+      padding:12px 14px 18px 14px;
+    }
+
+    .track{
+      display:flex;
+      gap:10px;
+      align-items:flex-start;
+      padding:6px 0;
+      font-size:14px;
+      color:var(--muted);
+    }
+    .track .num{
+      min-width:22px; text-align:right; color:#9a9a9a; font-weight:600;
+    }
+    .track .title{
+      flex:1;
+      color:var(--accent-darkgreen); /* dark green track title highlight */
+      font-weight:700;
+      letter-spacing:0.2px;
+    }
+    .track .time{ color:#8a8a8a; font-size:13px; margin-left:8px; }
+
+    footer{
+      padding:26px 20px;
+      text-align:center;
+      background:linear-gradient(90deg, rgba(0,0,0,0.08), rgba(0,0,0,0.03));
+      border-top:1px solid rgba(255,255,255,0.02);
+      position:sticky;
+      bottom:0;
+    }
+    footer .big{
+      font-size:22px;
+      font-weight:900;
+      color: var(--accent-yellow); /* YEAT in yellow */
+      letter-spacing:3px;
+    }
+
+    /* small screens */
+    @media (max-width:600px){
+      header{padding:18px}
+      main{padding:18px}
+      .brand{gap:10px}
+      h1{font-size:20px}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo">IL</div>
+      <div>
+        <h1>#YEATGLAZER</h1>
+        <div class="sub">Archive </div>
+      </div>
+    </div>
+
+    <nav style="display:flex;gap:8px;align-items:center;">
+      <a class="btn" href="https://open.spotify.com/artist/3qiHUAX7zY4Qnjx8TNUzVx" target="_blank" rel="noopener">YEAT</a>
+      <a class="btn secondary" href="#albums">Albums</a>
+    </nav>
+  </header>
+
+  <main id="albums">
+    <section style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px">
+      <div>
+        <h2 style="margin:0 0 6px 0;">PROJECT LYFESTYLE</h2>
+        <p style="margin:0;color:var(--muted)">WELCOME TO MY WORLD.</p>
+      </div>
+      <div style="color:var(--muted);font-size:13px">Lil Yeat.Big Tonka.Luh Geeky.</div>
+    </section>
+
+    <div class="grid">
+      <!-- Up 2 Më (2021) -->
+      <article class="card">
+        <img class="thumb" src="https://upload.wikimedia.org/wikipedia/en/thumb/3/34/Up_2_Me_album_cover.png/500px-Up_2_Me_album_cover.png" alt="Up 2 Me cover - Yeat" />
+        <div class="meta">
+          <h3>Up 2 Më</h3>
+          <span class="year">2021 — Debut studio album</span>
+          <div class="actions">
+            <a class="btn" href="https://open.spotify.com/album/3ZKEPJwhLcpUfYPMIsC4PF" target="_blank" rel="noopener">Play on Spotify</a>
+            <a class="btn secondary" href="#up2me">First Listen</a>
+          </div>
+        </div>
+
+        <div class="tracklist" id="up2me">
+          <!-- full tracklist (from Wikipedia) -->
+          <div class="track"><div class="num">1</div><div class="title">Cmon</div><div class="time">1:43</div></div>
+          <div class="track"><div class="num">2</div><div class="title">Morning Mudd</div><div class="time">2:24</div></div>
+          <div class="track"><div class="num">3</div><div class="title">Got Rich</div><div class="time">2:02</div></div>
+          <div class="track"><div class="num">4</div><div class="title">Let Ya Know</div><div class="time">2:34</div></div>
+          <div class="track"><div class="num">5</div><div class="title">Stayed tha Same</div><div class="time">2:36</div></div>
+          <div class="track"><div class="num">6</div><div class="title">Get Busy</div><div class="time">2:37</div></div>
+          <div class="track"><div class="num">7</div><div class="title">Rokstar</div><div class="time">2:14</div></div>
+          <div class="track"><div class="num">8</div><div class="title">Trendy Way (feat. SeptembersRich)</div><div class="time">3:20</div></div>
+          <div class="track"><div class="num">9</div><div class="title">Swerved It</div><div class="time">2:17</div></div>
+          <div class="track"><div class="num">10</div><div class="title">Ya Ya</div><div class="time">2:19</div></div>
+          <div class="track"><div class="num">11</div><div class="title">U Could Tell</div><div class="time">2:29</div></div>
+          <div class="track"><div class="num">12</div><div class="title">Factz</div><div class="time">2:41</div></div>
+          <div class="track"><div class="num">13</div><div class="title">Bak On Em</div><div class="time">2:00</div></div>
+          <div class="track"><div class="num">14</div><div class="title">Hey</div><div class="time">2:38</div></div>
+          <div class="track"><div class="num">15</div><div class="title">Turban</div><div class="time">2:36</div></div>
+          <div class="track"><div class="num">16</div><div class="title">Twizzy Rich</div><div class="time">2:41</div></div>
+          <div class="track"><div class="num">17</div><div class="title">Told Ya</div><div class="time">3:09</div></div>
+          <div class="track"><div class="num">18</div><div class="title">Money So Big</div><div class="time">2:40</div></div>
+          <div class="track"><div class="num">19</div><div class="title">Deserve It</div><div class="time">1:51</div></div>
+          <div class="track"><div class="num">20</div><div class="title">Kant Change</div><div class="time">2:10</div></div>
+          <div class="track"><div class="num">21</div><div class="title">Callin Me</div><div class="time">2:35</div></div>
+          <div class="track"><div class="num">22</div><div class="title">Lying 4 Fun</div><div class="time">5:04</div></div>
+        </div>
+      </article>
+
+      <!-- 2 Alivë (2022) -->
+      <article class="card">
+        <img class="thumb" src="https://upload.wikimedia.org/wikipedia/en/thumb/9/91/Yeat2AliveCover.png/500px-Yeat2AliveCover.png" alt="2 Alivë cover - Yeat" />
+        <div class="meta">
+          <h3>2 Alivë</h3>
+          <span class="year">2022 — Second studio album</span>
+          <div class="actions">
+            <a class="btn" href="https://open.spotify.com/album/0d1BFY8z15vye3KjtLvF3u" target="_blank" rel="noopener">Play on Spotify</a>
+            <a class="btn secondary" href="#2alive">LUH GEEK PARTY</a>
+          </div>
+        </div>
+
+        <div class="tracklist" id="2alive">
+          <div class="track"><div class="num">1</div><div class="title">Poppin</div><div class="time">2:47</div></div>
+          <div class="track"><div class="num">2</div><div class="title">Outside (feat. Young Thug)</div><div class="time">3:51</div></div>
+          <div class="track"><div class="num">3</div><div class="title">Real Six</div><div class="time">3:29</div></div>
+          <div class="track"><div class="num">4</div><div class="title">Nvr Again</div><div class="time">2:46</div></div>
+          <div class="track"><div class="num">5</div><div class="title">Luh Geek</div><div class="time">2:56</div></div>
+          <div class="track"><div class="num">6</div><div class="title">Rackz Got Me (feat. Gunna)</div><div class="time">3:01</div></div>
+          <div class="track"><div class="num">7</div><div class="title">Double</div><div class="time">2:50</div></div>
+          <div class="track"><div class="num">8</div><div class="title">On tha Line</div><div class="time">2:35</div></div>
+          <div class="track"><div class="num">9</div><div class="title">Jus Better</div><div class="time">3:08</div></div>
+          <div class="track"><div class="num">10</div><div class="title">Jump</div><div class="time">3:12</div></div>
+          <div class="track"><div class="num">11</div><div class="title">Dnt Lie</div><div class="time">3:32</div></div>
+          <div class="track"><div class="num">12</div><div class="title">Rollin</div><div class="time">3:36</div></div>
+          <div class="track"><div class="num">13</div><div class="title">Taliban</div><div class="time">2:58</div></div>
+          <div class="track"><div class="num">14</div><div class="title">Narcoticz (feat. Yung Kayo)</div><div class="time">3:50</div></div>
+          <div class="track"><div class="num">15</div><div class="title">Call Me</div><div class="time">3:40</div></div>
+          <div class="track"><div class="num">16</div><div class="title">Kant Die</div><div class="time">2:41</div></div>
+          <div class="track"><div class="num">17</div><div class="title">Geek High (feat. Ken Carson)</div><div class="time">2:33</div></div>
+          <div class="track"><div class="num">18</div><div class="title">Luh M (feat. SeptembersRich)</div><div class="time">3:30</div></div>
+          <div class="track"><div class="num">19</div><div class="title">Smooktober</div><div class="time">2:55</div></div>
+          <div class="track"><div class="num">20</div><div class="title">Still Countin</div><div class="time">2:50</div></div>
+        </div>
+      </article>
+
+      <!-- Lyfë EP (2022) -->
+      <article class="card">
+        <img class="thumb" src="https://upload.wikimedia.org/wikipedia/en/thumb/4/48/Lyf%C3%AB.jpeg/500px-Lyf%C3%AB.jpeg" alt="Lyfë cover - Yeat" />
+        <div class="meta">
+          <h3>Lyfë (EP)</h3>
+          <span class="year">2022 — EP</span>
+          <div class="actions">
+            <a class="btn" href="https://open.spotify.com/album/6Xo2PDEoQKzCndIbks2kvu" target="_blank" rel="noopener">Play on Spotify</a>
+            <a class="btn secondary" href="#lyfe">Sensational.</a>
+          </div>
+        </div>
+
+        <div class="tracklist" id="lyfe">
+          <div class="track"><div class="num">1</div><div class="title">Flawlëss (feat. Lil Uzi Vert)</div><div class="time">2:56</div></div>
+          <div class="track"><div class="num">2</div><div class="title">Up Off X</div><div class="time">3:18</div></div>
+          <div class="track"><div class="num">3</div><div class="title">Out the Way</div><div class="time">2:30</div></div>
+          <div class="track"><div class="num">4</div><div class="title">Wat It Feel Lyke</div><div class="time">2:10</div></div>
+          <div class="track"><div class="num">5</div><div class="title">Got It All</div><div class="time">2:51</div></div>
+          <div class="track"><div class="num">6</div><div class="title">Can't Stop It</div><div class="time">2:12</div></div>
+          <div class="track"><div class="num">7</div><div class="title">Krank</div><div class="time">2:55</div></div>
+          <div class="track"><div class="num">8</div><div class="title">Talk</div><div class="time">2:54</div></div>
+          <div class="track"><div class="num">9</div><div class="title">Come On</div><div class="time">3:24</div></div>
+          <div class="track"><div class="num">10</div><div class="title">System</div><div class="time">2:46</div></div>
+          <div class="track"><div class="num">11</div><div class="title">Holy 1</div><div class="time">3:21</div></div>
+          <div class="track"><div class="num">12</div><div class="title">Killin Em</div><div class="time">2:52</div></div>
+        </div>
+      </article>
+
+      <!-- AftërLyfe (2023) -->
+      <article class="card">
+        <img class="thumb" src="https://upload.wikimedia.org/wikipedia/en/thumb/a/ae/YeatAfterlyfeCover.jpg/500px-YeatAfterlyfeCover.jpg" alt="AftërLyfe cover - Yeat" />
+        <div class="meta">
+          <h3>AftërLyfe</h3>
+          <span class="year">2023 — BEST MFKING ALBUM</span>
+          <div class="actions">
+            <a class="btn" href="https://open.spotify.com/album/25Uddgldy3slnChqKqHsIM" target="_blank" rel="noopener">Play on Spotify</a>
+            <a class="btn secondary" href="#afterlyfe">#MAKEMECRY</a>
+          </div>
+        </div>
+
+        <div class="tracklist" id="afterlyfe">
+          <div class="track"><div class="num">1</div><div class="title">No morë talk</div><div class="time">3:59</div></div>
+          <div class="track"><div class="num">2</div><div class="title">Shmunk (feat. YoungBoy Never Broke Again)</div><div class="time">3:50</div></div>
+          <div class="track"><div class="num">3</div><div class="title">Bëttr 0ff</div><div class="time">3:50</div></div>
+          <div class="track"><div class="num">4</div><div class="title">Rav3 p4rty (feat. Kranky Kranky)</div><div class="time">3:19</div></div>
+          <div class="track"><div class="num">5</div><div class="title">Nun id change</div><div class="time">3:31</div></div>
+          <div class="track"><div class="num">6</div><div class="title">Woa...!</div><div class="time">2:50</div></div>
+          <div class="track"><div class="num">7</div><div class="title">Now (feat. Luh geeky)</div><div class="time">4:32</div></div>
+          <div class="track"><div class="num">8</div><div class="title">Slamm</div><div class="time">2:25</div></div>
+          <div class="track"><div class="num">9</div><div class="title">7 nightz</div><div class="time">3:05</div></div>
+          <div class="track"><div class="num">10</div><div class="title">Mëan feen (feat. Kranky Kranky)</div><div class="time">3:12</div></div>
+          <div class="track"><div class="num">11</div><div class="title">How it go</div><div class="time">3:04</div></div>
+          <div class="track"><div class="num">12</div><div class="title">Sum 2 do</div><div class="time">2:33</div></div>
+          <div class="track"><div class="num">13</div><div class="title">Back up</div><div class="time">2:13</div></div>
+          <div class="track"><div class="num">14</div><div class="title">Split</div><div class="time">2:23</div></div>
+          <div class="track"><div class="num">15</div><div class="title">Bad bënd / DëMON</div><div class="time">3:02</div></div>
+          <div class="track"><div class="num">16</div><div class="title">Hëavyweight</div><div class="time">2:29</div></div>
+          <div class="track"><div class="num">17</div><div class="title">Watch</div><div class="time">2:17</div></div>
+          <div class="track"><div class="num">18</div><div class="title">Shhhh</div><div class="time">3:14</div></div>
+          <div class="track"><div class="num">19</div><div class="title">Back homë</div><div class="time">3:31</div></div>
+          <div class="track"><div class="num">20</div><div class="title">Type monëy</div><div class="time">3:12</div></div>
+          <div class="track"><div class="num">21</div><div class="title">Dëmon tied</div><div class="time">2:43</div></div>
+          <div class="track"><div class="num">22</div><div class="title">Mysëlf</div><div class="time">2:30</div></div>
+        </div>
+      </article>
+
+      <!-- 2093 (2024) -->
+      <article class="card">
+        <img class="thumb" src="https://upload.wikimedia.org/wikipedia/en/thumb/9/97/Yeat_-_2093.png/500px-Yeat_-_2093.png" alt="2093 cover - Yeat" />
+        <div class="meta">
+          <h3>2093</h3>
+          <span class="year">2024 — Fourth studio album</span>
+          <div class="actions">
+            <a class="btn" href="https://open.spotify.com/album/1jXYc5gip5tqCTDOotfY5L" target="_blank" rel="noopener">Play on Spotify</a>
+            <a class="btn secondary" href="#2093">#FORMATUREEARS</a>
+          </div>
+        </div>
+
+        <div class="tracklist" id="2093">
+          <div class="track"><div class="num">1</div><div class="title">Psycho CEO</div><div class="time">3:45</div></div>
+          <div class="track"><div class="num">2</div><div class="title">Power Trip</div><div class="time">4:24</div></div>
+          <div class="track"><div class="num">3</div><div class="title">Breathe</div><div class="time">2:50</div></div>
+          <div class="track"><div class="num">4</div><div class="title">More</div><div class="time">2:45</div></div>
+          <div class="track"><div class="num">5</div><div class="title">Bought the Earth</div><div class="time">2:58</div></div>
+          <div class="track"><div class="num">6</div><div class="title">Nothing Change</div><div class="time">3:57</div></div>
+          <div class="track"><div class="num">7</div><div class="title">U Should Know</div><div class="time">3:06</div></div>
+          <div class="track"><div class="num">8</div><div class="title">Lyfestyle (with Lil Wayne)</div><div class="time">3:56</div></div>
+          <div class="track"><div class="num">9</div><div class="title">ILUV</div><div class="time">3:03</div></div>
+          <div class="track"><div class="num">10</div><div class="title">Tell Me</div><div class="time">4:03</div></div>
+          <div class="track"><div class="num">11</div><div class="title">Shade</div><div class="time">4:02</div></div>
+          <div class="track"><div class="num">12</div><div class="title">Keep Pushin</div><div class="time">2:46</div></div>
+          <div class="track"><div class="num">13</div><div class="title">Riot & Set It Off</div><div class="time">2:38</div></div>
+          <div class="track"><div class="num">14</div><div class="title">Team CEO</div><div class="time">3:17</div></div>
+          <div class="track"><div class="num">15</div><div class="title">2093</div><div class="time">2:24</div></div>
+          <div class="track"><div class="num">16</div><div class="title">Stand on It (with Future)</div><div class="time">3:00</div></div>
+          <div class="track"><div class="num">17</div><div class="title">Familia</div><div class="time">2:34</div></div>
+          <div class="track"><div class="num">18</div><div class="title">Mr. Inbetweenit</div><div class="time">3:18</div></div>
+          <div class="track"><div class="num">19</div><div class="title">Psychocaine</div><div class="time">2:46</div></div>
+          <div class="track"><div class="num">20</div><div class="title">Run They Mouth</div><div class="time">3:26</div></div>
+          <div class="track"><div class="num">21</div><div class="title">If We Being Real</div><div class="time">2:52</div></div>
+          <div class="track"><div class="num">22</div><div class="title">1093</div><div class="time">2:36</div></div>
+        </div>
+      </article>
+
+      <!-- Lyfestyle (2024) -->
+      <article class="card">
+        <img class="thumb" src="https://upload.wikimedia.org/wikipedia/en/thumb/3/39/Yeat_-_Lyfestyle.png/500px-Yeat_-_Lyfestyle.png" alt="Lyfestyle cover - Yeat" />
+        <div class="meta">
+          <h3>LYFESTYLE</h3>
+          <span class="year">2024 — TAKE ME BACK</span>
+          <div class="actions">
+            <a class="btn" href="https://open.spotify.com/album/70CmTAk7pocCYr4lwuDtOc" target="_blank" rel="noopener">Play on Spotify</a>
+            <a class="btn secondary" href="#lyfestyle">YOu cant live this lyfe</a>
+          </div>
+        </div>
+
+        <div class="tracklist" id="lyfestyle">
+          <div class="track"><div class="num">1</div><div class="title">Geek Time</div><div class="time">2:50</div></div>
+          <div class="track"><div class="num">2</div><div class="title">STFU</div><div class="time">1:44</div></div>
+          <div class="track"><div class="num">3</div><div class="title">They Tell Më</div><div class="time">2:53</div></div>
+          <div class="track"><div class="num">4</div><div class="title">Heard of Me</div><div class="time">2:33</div></div>
+          <div class="track"><div class="num">5</div><div class="title">Speedball</div><div class="time">2:17</div></div>
+          <div class="track"><div class="num">6</div><div class="title">U Don't Know Lyfe</div><div class="time">3:13</div></div>
+          <div class="track"><div class="num">7</div><div class="title">Orchestrate</div><div class="time">2:53</div></div>
+          <div class="track"><div class="num">8</div><div class="title">Be Quiet (with Kodak Black)</div><div class="time">2:54</div></div>
+          <div class="track"><div class="num">9</div><div class="title">The Costes</div><div class="time">2:33</div></div>
+          <div class="track"><div class="num">10</div><div class="title">Go2Work (with Summrs)</div><div class="time">3:23</div></div>
+          <div class="track"><div class="num">11</div><div class="title">Gone 4 a Min</div><div class="time">2:15</div></div>
+          <div class="track"><div class="num">12</div><div class="title">Forever Again</div><div class="time">3:19</div></div>
+          <div class="track"><div class="num">13</div><div class="title">On 1</div><div class="time">3:04</div></div>
+          <div class="track"><div class="num">14</div><div class="title">Flytroop</div><div class="time">2:46</div></div>
+          <div class="track"><div class="num">15</div><div class="title">Eliminate</div><div class="time">2:59</div></div>
+          <div class="track"><div class="num">16</div><div class="title">Lying 5 Fun</div><div class="time">3:54</div></div>
+          <div class="track"><div class="num">17</div><div class="title">New High (with Don Toliver)</div><div class="time">2:41</div></div>
+          <div class="track"><div class="num">18</div><div class="title">So What</div><div class="time">2:24</div></div>
+          <div class="track"><div class="num">19</div><div class="title">Lyfestyle (with Lil Durk)</div><div class="time">2:54</div></div>
+          <div class="track"><div class="num">20</div><div class="title">God Talkin Shhh</div><div class="time">3:15</div></div>
+          <div class="track"><div class="num">21</div><div class="title">Lyfe Party</div><div class="time">2:40</div></div>
+          <div class="track"><div class="num">22</div><div class="title">Fate (Bonus)</div><div class="time">—</div></div>
+        </div>
+      </article>
+
+    </div>
+  </main>
+
+  <footer>
+    <div class="big">YEAT</div>
+    <div style="color:var(--muted);margin-top:6px;font-size:13px">Album art and tracklists sourced from Wikipedia; Spotify links open the official album pages.</div>
+  </footer>
+
+  <script>
+    // small helper so tapping the "Wikipedia" button scrolls to its tracklist
+    document.querySelectorAll('.btn.secondary').forEach(function(btn){
+      btn.addEventListener('click', function(e){
+        e.preventDefault();
+        const href = btn.getAttribute('href');
+        const el = document.querySelector(href);
+        if(el) el.scrollIntoView({behavior:'smooth', block:'center'});
+      });
+    });
+  </script>
+</body>
+</html>
